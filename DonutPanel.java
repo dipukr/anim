@@ -10,7 +10,7 @@ import java.awt.event.ActionListener;
 
 public class DonutPanel extends JPanel implements ActionListener {
 	private final float R1 = 2.0f;
-	private final float R2 = 3.0f;
+	private final float R2 = 4.0f;
 
 	private List<Vec3> vectors = new ArrayList<>();
 	private List<Vec3> normals = new ArrayList<>();
@@ -19,7 +19,7 @@ public class DonutPanel extends JPanel implements ActionListener {
 
 	private Vec3 light = new Vec3(0, 1, -1).normal();
 	private Vec3 camTarget = new Vec3(0, 0, 0);
-	private Vec3 camPos = new Vec3(0, 0, -12);
+	private Vec3 camPos = new Vec3(0, 0, -13);
 	private Vec3 camUP = new Vec3(0, 1, 0);
 	
 	public DonutPanel() {
