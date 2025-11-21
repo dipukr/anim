@@ -14,8 +14,8 @@ public class DonutPanel extends JPanel implements ActionListener {
 
 	private List<Vec3> vectors = new ArrayList<>();
 	private List<Vec3> normals = new ArrayList<>();
-	private float Ax = 0.0f;
-	private float Ay = 0.0f;
+	private float angleX = 0.0f;
+	private float angleY = 0.0f;
 
 	private Vec3 light = new Vec3(0, 1, -1).normal();
 	private Vec3 camTarget = new Vec3(0, 0, 0);
@@ -49,8 +49,8 @@ public class DonutPanel extends JPanel implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		Ax += 0.03;
-		Ay += 0.03;
+		angleX += 0.07;
+		angleY += 0.03;
 		repaint();
 	}
 
@@ -65,7 +65,7 @@ public class DonutPanel extends JPanel implements ActionListener {
 		float w = getWidth();
 		float h = getHeight();
 
-		Mat4 model = Mat4.yrotation(Ay).mul(Mat4.xrotation(Ax));
+		Mat4 model = Mat4.yrotation(angleY).mul(Mat4.xrotation(angleX));
 		Mat4 view = Mat4.lookAt(camPos, camTarget, camUP);
 		Mat4 proj = Mat4.perspective(Math.radian(60), w / h, 0.1f, 100);
 		Mat4 mvp = proj.mul(view).mul(model);
@@ -76,12 +76,12 @@ public class DonutPanel extends JPanel implements ActionListener {
 			if (lum <= 0) continue;
 
 			Vec3 clip = mvp.mul(vectors.get(i));
-			int sx = (int) ((clip.x * 0.5 + 0.5) * w);
-			int sy = (int) ((-clip.y * 0.5 + 0.5) * h);
+			int screenX = (int) ((clip.x * 0.5 + 0.5) * w);
+			int screenY = (int) ((-clip.y * 0.5 + 0.5) * h);
 
 			int rgb = (int) (lum * 255);
 			ctx.setColor(new Color(rgb, rgb, rgb));
-			ctx.fillOval(sx, sy, 5, 5);
+			ctx.fillOval(screenX, screenY, 5, 5);
 		}
 	}
 }
