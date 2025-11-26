@@ -1,5 +1,5 @@
 public class Math {
-	public static final float TAU = 6.26f;
+	public static final float TAU = 6.28f;
 	public static float sin(float a) {
 		return (float) java.lang.Math.sin(a);
 	}

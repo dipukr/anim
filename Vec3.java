@@ -1,4 +1,4 @@
-public class Vec3 implements Cloneable {
+public class Vec3 {
 	public float x;
 	public float y;
 	public float z;
@@ -21,6 +21,14 @@ public class Vec3 implements Cloneable {
 		return new Vec3(x * s, y * s, z * s);
 	}
 
+	public float dot(Vec3 o) {
+		return x * o.x + y * o.y + z * o.z;
+	}
+
+	public Vec3 cross(Vec3 o) {
+		return new Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
+	}
+
 	public Vec3 clone() {
 		return new Vec3(x, y, z);
 	}
@@ -28,13 +36,5 @@ public class Vec3 implements Cloneable {
 	public Vec3 normal() {
 		float m = Math.sqrt(x * x + y * y + z * z);
 		return new Vec3(x / m, y / m, z / m);
-	}
-
-	public float dot(Vec3 o) {
-		return x * o.x + y * o.y + z * o.z;
-	}
-
-	public Vec3 cross(Vec3 o) {
-		return new Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
 	}
 }

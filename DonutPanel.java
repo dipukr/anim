@@ -9,9 +9,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class DonutPanel extends JPanel implements ActionListener {
-	private final float R1 = 2.0f;
-	private final float R2 = 4.0f;
-
 	private List<Vec3> vectors = new ArrayList<>();
 	private List<Vec3> normals = new ArrayList<>();
 	private float angleX = 0.0f;
@@ -21,26 +18,26 @@ public class DonutPanel extends JPanel implements ActionListener {
 	private Vec3 camTarget = new Vec3(0, 0, 0);
 	private Vec3 camPos = new Vec3(0, 0, -13);
 	private Vec3 camUP = new Vec3(0, 1, 0);
-	
+
 	public DonutPanel() {
-		generate();
+		generate(2.0f, 3.0f);
 		new Timer(20, this::actionPerformed).start();
 	}
 
-	public void generate() {
+	public void generate(float r1, float r2) {
 		for (float theta = 0; theta < Math.TAU; theta += 0.1) {
-			for (float phi = 0; phi < Math.TAU; phi += 0.05) {
-				float cx = R2 + R1 * Math.cos(theta);
-				float cy = R1 * Math.sin(theta);
+			for (float phi = 0; phi < Math.TAU; phi += 0.0503) {
+				float cx = r2 + r1 * Math.cos(theta);
+				float cy = r1 * Math.sin(theta);
 
 				float x = cx * Math.cos(phi);
 				float y = cy;
 				float z = cx * Math.sin(phi);
-				
+
 				float nx = Math.cos(theta) * Math.cos(phi);
 				float ny = Math.sin(theta);
 				float nz = Math.cos(theta) * Math.sin(phi);
-				
+
 				vectors.add(new Vec3(x, y, z));
 				normals.add(new Vec3(nx, ny, nz).normal());
 			}
@@ -49,8 +46,8 @@ public class DonutPanel extends JPanel implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		angleX += 0.07;
-		angleY += 0.03;
+		angleX += 0.08;
+		angleY += 0.02;
 		repaint();
 	}
 
@@ -59,7 +56,7 @@ public class DonutPanel extends JPanel implements ActionListener {
 		super.paintComponent(g);
 
 		Graphics2D ctx = (Graphics2D) g;
-		ctx.setColor(Color.BLACK);
+		ctx.setColor(Color.black);
 		ctx.fillRect(0, 0, getWidth(), getHeight());
 
 		float w = getWidth();
@@ -81,7 +78,7 @@ public class DonutPanel extends JPanel implements ActionListener {
 
 			int rgb = (int) (lum * 255);
 			ctx.setColor(new Color(rgb, rgb, rgb));
-			ctx.fillOval(screenX, screenY, 5, 5);
+			ctx.fillOval(screenX, screenY, 4, 4);
 		}
 	}
 }
