@@ -1,5 +1,3 @@
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import javax.swing.JFrame;
 
 public class Main {
@@ -10,8 +8,5 @@ public class Main {
 		frame.setVisible(true);
 		frame.setLocationRelativeTo(null);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		Graphics2D ctx = (Graphics2D) frame.getGraphics();
-		ctx.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-				RenderingHints.VALUE_ANTIALIAS_ON);		
 	}
 }
