@@ -3,14 +3,11 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 public class Selection extends JPanel {
-
-	private static final long serialVersionUID = 1L;
-	private int data[] = {4,10,6,13,1,11,9,7,3,2,8,5,12};
+	private final int data[] = {4,10,6,13,1,11,9,7,3,2,8,5,12};
 	private int frameCount = 0;
 	
 	public Selection(int width, int height) {
