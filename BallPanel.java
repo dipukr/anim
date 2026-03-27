@@ -7,7 +7,6 @@ import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Random;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
@@ -45,8 +44,8 @@ public class BallPanel extends JPanel implements ActionListener {
 		}
 	}
 
-	private Ball balls[] = new Ball[200];
-	private Random rand = new Random();
+	private final Ball balls[] = new Ball[200];
+	private final Random rand = new Random();
 	private final int W = 1920;
 	private final int H = 1080;
 

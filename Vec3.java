@@ -34,7 +34,7 @@ public class Vec3 {
 	}
 
 	public Vec3 normal() {
-		float m = Math.sqrt(x * x + y * y + z * z);
+		final float m = Math.sqrt(x * x + y * y + z * z);
 		return new Vec3(x / m, y / m, z / m);
 	}
 }

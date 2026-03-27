@@ -1,7 +1,7 @@
 import javax.swing.JFrame;
 
 public class Main {
-	public void main(String[] args) {
+	public static void main(String[] args) {
 		JFrame frame = new JFrame("Donut");
 		frame.add(new DonutPanel());
 		frame.setSize(1920, 1080);
