@@ -26,7 +26,8 @@ public class BallPanel extends JPanel implements ActionListener {
 			this.r = r;
 			this.dx = dx;
 			this.dy = dy;
-			this.color = new Color(rand.nextInt(255),
+			this.color = new Color(
+					rand.nextInt(255),
 					rand.nextInt(255),
 					rand.nextInt(255));
 		}
